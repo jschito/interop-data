@@ -1,0 +1,34 @@
+INTERLIS 2.3;
+
+/* Target model for the example of the page "Full MDDTWR": an English farm-shop
+   guide, as a regional tourism office might want it. Compared to Farm_Shops_ZH
+   (the description of the City of Zurich's shapefile):
+   - English enumeration values instead of the German codes of the file
+     (Privat/Stadt -> private/city, JA/NEIN -> yes/no);
+   - the position is 2D: the guide has no use for the (always 0) height;
+   - the postal code is a number, the address is street + number + postcode + town. */
+
+MODEL Farm_Shop_Guide (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+
+  DOMAIN
+    LV95 = COORD 2480000.000 .. 2840000.000 [INTERLIS.m],
+                 1070000.000 .. 1300000.000 [INTERLIS.m],
+                 ROTATION 2 -> 1;
+
+  TOPIC Guide =
+
+    CLASS FarmShop =
+      Position : MANDATORY LV95;
+      Name : MANDATORY TEXT*100;
+      FullAddress : TEXT*150;
+      PostalCode : 1000 .. 9999;
+      Ownership : MANDATORY (private, city);
+      DirectSales : MANDATORY (yes, no);
+      Website : TEXT*200;
+      SourceId : MANDATORY TEXT*20;
+    UNIQUE SourceId;
+    END FarmShop;
+
+  END Guide;
+
+END Farm_Shop_Guide.

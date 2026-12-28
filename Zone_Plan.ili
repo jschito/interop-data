@@ -1,0 +1,63 @@
+INTERLIS 2.3;
+
+MODEL Zone_Plan (en) AT "http://www.gis.ethz.ch" VERSION "2021-12-09" =
+
+  IMPORTS UNQUALIFIED INTERLIS;
+
+  UNIT
+    Grads [gon] = 200.00 / PI [rad];
+
+  DOMAIN
+    LocCoord = COORD   2623000.00 .. 2626000.00 [m],   
+                         1254000.00 .. 1257000.00 [m],
+                         ROTATION 2->1;
+    TextOri = 0.0 .. 399.9 [gon];
+
+  TOPIC UsageZone=
+
+    CLASS ConstructionZone =
+      Ident: 1..9999;
+      geom: SURFACE WITH (STRAIGHTS) VERTEX LocCoord WITHOUT OVERLAPS >0.2;
+      zone: TEXT*30;
+      gengem: TEXT*8;
+      genkant: TEXT*8;     
+    UNIQUE Ident;
+    END ConstructionZone;
+
+    CLASS RecoverZone =
+      Ident: 1..9999;
+      geom: SURFACE WITH (STRAIGHTS) VERTEX LocCoord WITHOUT OVERLAPS >0.2;
+      gengem: TEXT*8;
+      genkant: TEXT*8;     
+    UNIQUE Ident;
+    END RecoverZone;
+
+  END UsageZone;
+
+  TOPIC  Constructions =
+
+    CLASS Buildings =
+      geom: SURFACE WITH (STRAIGHTS) VERTEX LocCoord WITHOUT OVERLAPS >0.2;
+      id: TEXT*10;
+      regnrb: TEXT*9;
+      datumb: TEXT*8;
+      status: TEXT*15;
+    UNIQUE id;
+    END Buildings;
+
+    CLASS PoliceStation =
+      Ident: 1..9999;
+      numpos: LocCoord;
+      code: TEXT*4;
+    UNIQUE Ident;
+    END PoliceStation;
+
+    ASSOCIATION PoliceStationGebAssoc =
+      numberedBuilding -<#> {1} Buildings;
+      assignedPoliceStationCode -- {1} PoliceStation;
+    END PoliceStationGebAssoc;
+
+  END Constructions;
+
+END Zone_Plan.
+

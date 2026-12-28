@@ -1,0 +1,71 @@
+TRANSFER basic_data_set;
+
+!! INTERLIS 1 description of the basic_data_set example (HS26).
+!! The INTERLIS 2.4 file basic_data_set.ili is kept for the reading
+!! exercise; this INTERLIS 1 file describes the same data structure and
+!! allows a formal check of basic_data_set.itf with ilivalidator:
+!!   java -jar ilivalidator.jar --modeldir . basic_data_set.itf
+!! Note: the attribute order below matches the column order of the ITF
+!! (references are transferred right after the object identification).
+
+DOMAIN
+  LocCoord = COORD2 2480000.000 1070000.000
+                  2840000.000 1300000.000;
+
+MODEL basic_data_set
+
+  DOMAIN
+    Precision = [0.0 .. 700.0];  !! in cm
+    Reliability = (Yes, no);
+    TextOrientation = GRADS 0.0 400.0;
+    BorderPointType = (Cornerstone, FoulingPoint, Bolt,
+      Pipe, Pole, Cross, not_marked);
+    PropertyType = (RealEstate, CivilLaw (BuildingLaw, Servitude));
+
+  TOPIC Buildings =
+
+    TABLE BorderPoint =
+      Identificator: OPTIONAL TEXT*12;
+      Geometry: LocCoord;
+      PositionPrecision: Precision;
+      PositionReliability: Reliability;
+      PointSymbol: BorderPointType;
+      SymbolOrientation: OPTIONAL TextOrientation;
+      Origin: OPTIONAL TEXT*30;
+    IDENT Geometry;
+    END BorderPoint;
+
+    TABLE Property =
+      Number: TEXT*12;
+      Validity: (effective, disputable);
+      Type: PropertyType;
+      Origin: OPTIONAL TEXT*30;
+    IDENT Number;
+    END Property;
+
+    TABLE PropertyPosition =
+      Object: -> Property;
+      NumPos: LocCoord;
+      NumOri: OPTIONAL TextOrientation;
+      NumHAIi: OPTIONAL HALIGNMENT;
+      NumVAIi: OPTIONAL VALIGNMENT;
+    NO IDENT
+    END PropertyPosition;
+
+    TABLE RealEstate =
+      Object: -> Property;
+      Geometry: AREA WITH (STRAIGHTS, ARCS) VERTEX LocCoord
+        WITHOUT OVERLAPS > 0.050;
+      SquareMeasure: [1 .. 999999999];  !! in m2
+    NO IDENT
+    END RealEstate;
+
+  END Buildings.
+
+END basic_data_set.
+
+FORMAT FREE;
+
+CODE BLANK = DEFAULT, UNDEFINED = DEFAULT, CONTINUE = DEFAULT;
+TID = ANY;
+END.

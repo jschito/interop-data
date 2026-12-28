@@ -1,0 +1,52 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise F.4 - Simplified_GINA_Model -> Target_Model.
+!! The FME pipeline of F.4, as a UMLT mapping:
+!! - the zone surface is built from the boundary lines and the label point
+!!   (Topo.areabuilder) and shifted from LV03 to LV95 (Geometry.translate);
+!! - Area is the area of that surface in m2, rounded to whole metres;
+!! - the free text of the zone becomes the enumeration Type (value map);
+!! - the approval dates YYYYMMDD become INTERLIS.XMLDate.
+!! The shift +2000000/+1000000 is an offset, exact to about a metre - not a
+!! datum transformation (that would need FINELTRA).
+
+MAPPING MODEL GinaToTarget (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Simplified_GINA_Model, Target_Model;
+
+  TOPIC GinaToTarget =
+
+    ACTIVITY F4_TrafoActivity =
+
+      TRANSFORMATION F4_Trafo =
+        IN z: Simplified_GINA_Model.Features.construction_zone;
+        IN zg: Simplified_GINA_Model.Features.construction_zone_geom;
+        OUT zone: Target_Model.UrbanPlanning.ConstructionZone;
+
+        MAP typeMap =
+          "Kernzone K2" -> "Core_Zone_K2";
+          "Oeffentliche Werke Anlagen" -> "Public_Places";
+          "Sport Erholung" -> "Sport_Leisure";
+          "Wohnzone W1" -> "Living_Zone_W1";
+          "Wohnzone WG2" -> "Living_Zone_WG2";
+        END typeMap;
+
+        TRAFO_ACTION zoneTrafo =
+          IN z;
+          IN zg;
+          OUT zone;
+          MAPPING
+            zone->Type := ValueMapper.map(z->zone, typeMap);
+            zone->Geometry := Geometry.translate(Topo.areabuilder(zg->geom, z->geom), 2000000, 1000000);
+            zone->Area := Math.round(Geometry.area(Topo.areabuilder(zg->geom, z->geom)));
+            zone->GenMunicipality := Date.toXmlDate(z->gengem, "YYYYMMDD");
+            zone->GenCanton := Date.toXmlDate(z->genkant, "YYYYMMDD");
+        END zoneTrafo;
+
+      END F4_Trafo;
+
+    END F4_TrafoActivity;
+
+  END GinaToTarget;
+
+END GinaToTarget.

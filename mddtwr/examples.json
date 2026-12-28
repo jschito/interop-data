@@ -1,0 +1,30 @@
+[
+  {
+    "key": "farm-shops",
+    "title_en": "Farm shops of Zurich: shapefile → farm-shop guide (GeoJSON)",
+    "title_de": "Hofläden der Stadt Zürich: Shapefile → Hofladen-Führer (GeoJSON)",
+    "description_en": "The open-data shapefile of Exercise F.2 (55 fields) is read as Farm_Shops_ZH (9 attributes; import rules rename six German fields to the model's English attributes), transformed into an English guide model with value maps and a composed address, and written as GeoJSON. Data: Stadt Zürich, CC0 (\"Quelle: Stadt Zürich\").",
+    "description_de": "Das Open-Data-Shapefile der Übung F.2 (55 Felder) wird als Farm_Shops_ZH (9 Attribute; Importregeln benennen sechs deutsche Felder auf die englischen Attribute des Modells um) gelesen, in ein englisches Führer-Modell mit Wertzuweisungslisten und zusammengesetzter Adresse transformiert und als GeoJSON geschrieben. Daten: Stadt Zürich, CC0 («Quelle: Stadt Zürich»).",
+    "original_data": "mddtwr/farm_shops_zurich_shp.zip",
+    "source_model": "Farm_Shops_ZH.ili",
+    "target_model": "Farm_Shop_Guide.ili",
+    "rules": "stzh.poi_bauernhofladen_view -> FarmShop\nstzh.poi_bauernhofladen_view.adresse -> address\nstzh.poi_bauernhofladen_view.plz -> postcode\nstzh.poi_bauernhofladen_view.ort -> town\nstzh.poi_bauernhofladen_view.eigentum -> ownership\nstzh.poi_bauernhofladen_view.direktverm -> direct_sales\nstzh.poi_bauernhofladen_view.www -> website\n",
+    "mapping": "mddtwr/Farm_Shops_ZH_to_Farm_Shop_Guide.ilit",
+    "output_format": "GeoJSON",
+    "srs_code": 2056
+  },
+  {
+    "key": "zones-f4",
+    "title_en": "Construction zones (F.4): GeoPackage in LV03 → Shapefile in LV95",
+    "title_de": "Bauzonen (F.4): GeoPackage in LV03 → Shapefile in LV95",
+    "description_en": "The data of Exercise F.4 as a GIS would deliver them: a GeoPackage with boundary lines and label points. Layer and field names equal the model's, so no import rules are needed. The F.4 mapping builds the surfaces and shifts them to LV95; the result is a Shapefile.",
+    "description_de": "Die Daten der Übung F.4, wie ein GIS sie liefern würde: ein GeoPackage mit Randlinien und Bezeichnungspunkten. Layer- und Feldnamen entsprechen dem Modell, Importregeln braucht es keine. Die Abbildung der F.4 bildet die Flächen und verschiebt sie nach LV95; das Ergebnis ist ein Shapefile.",
+    "original_data": "mddtwr/zones_lv03.gpkg",
+    "source_model": "Simplified_GINA_Model.ili",
+    "target_model": "Target_Model.ili",
+    "rules": "",
+    "mapping": "umlt/solutions/Simplified_GINA_Model_to_Target_Model.ilit",
+    "output_format": "ESRI Shapefile",
+    "srs_code": 2056
+  }
+]

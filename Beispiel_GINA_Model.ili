@@ -1,0 +1,53 @@
+INTERLIS 2.3;
+
+MODEL Beispiel_GINA_Model
+  AT "mailto:ce@eisenhutinformatik.ch"
+  VERSION "2008-03-07" =
+
+    DOMAIN
+      LocKoord = COORD 623000.00 .. 626000.00, 254000.00 .. 257000.00,
+        ROTATION 2 -> 1;
+
+
+    TOPIC Features =
+
+      CLASS bauzone_geom =
+        geom : POLYLINE WITH (STRAIGHTS) VERTEX LocKoord
+          WITHOUT OVERLAPS > 0.05;
+      END bauzone_geom;
+      
+      CLASS bauzone =
+        geom : LocKoord;
+        zone : TEXT*30;
+        gengem : TEXT*8;
+        genkant : TEXT*8;
+      END bauzone;
+
+      CLASS gebaeude_geom =
+        geom : POLYLINE WITH (STRAIGHTS) VERTEX LocKoord
+          WITHOUT OVERLAPS > 0.00;
+      END gebaeude_geom;
+      
+      CLASS gebaeude =
+        geom : LocKoord;
+        id : TEXT*10;
+        regnrb : TEXT*9;
+        datumb : TEXT*8;
+        status : TEXT*15;
+      END gebaeude;
+
+      CLASS polnum =
+        numpos : LocKoord;
+        polnum : TEXT*4;
+      END polnum;
+
+      ASSOCIATION polnumNumeriertesGebaeude =
+        polnum -- {0..*} polnum;
+        NumeriertesGebaeude -- {1} gebaeude;
+      END polnumNumeriertesGebaeude;
+
+    END Features;
+
+  END Beispiel_GINA_Model.
+
+

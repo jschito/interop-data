@@ -1,0 +1,54 @@
+INTERLIS 2.3;
+
+/* Demo target model for the page "Semantic transformation" (UMLT / mdWFS).
+
+   What a tourism office wants to publish about campsites: one surface per
+   site, a category in words, the size in hectares, a real date, and one object
+   per facility. Its counterpart is Camp_Register.ili. */
+
+MODEL Tourism_Map (en)
+  AT "http://www.gis.ethz.ch"
+  VERSION "2026-11-19" =
+
+    UNIT
+      SquareMeter [m2] = (INTERLIS.m * INTERLIS.m);
+      Hectare [ha] = 10000 [m2];
+
+    DOMAIN
+      MapCoord = COORD 2680000.00 .. 2690000.00,
+                       1240000.00 .. 1250000.00,
+                       ROTATION 2 -> 1;
+      Comfort = (basic, standard, comfort, luxury);
+
+    TOPIC Camping =
+
+      CLASS Provider =
+        Name : MANDATORY TEXT*40;
+      END Provider;
+
+      CLASS Campsite =
+        Perimeter : MANDATORY SURFACE WITH (STRAIGHTS) VERTEX MapCoord
+          WITHOUT OVERLAPS > 0.10;
+        Name : MANDATORY TEXT*40;
+        Category : MANDATORY Comfort;
+        Size : 0.000 .. 999.999 [ha];
+        SeasonStart : INTERLIS.XMLDate;
+      END Campsite;
+
+      CLASS Facility =
+        Kind : MANDATORY TEXT*20;
+      END Facility;
+
+      ASSOCIATION CampsiteProvider =
+        Provider -- {1} Provider;
+        Campsite -- {0..*} Campsite;
+      END CampsiteProvider;
+
+      ASSOCIATION CampsiteFacility =
+        Site -- {1} Campsite;
+        Offer -- {0..*} Facility;
+      END CampsiteFacility;
+
+    END Camping;
+
+  END Tourism_Map.

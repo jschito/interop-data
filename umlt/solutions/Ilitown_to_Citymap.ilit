@@ -1,0 +1,46 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise Y.3 - the semantic transformation Ilitown -> Citymap,
+!! here as a UMLT mapping instead of the Python script of the exercise
+!! (y3_semantic_transform.py). Same rules:
+!! - every LandCover becomes an Area;
+!! - Type -> Category generalises the enumeration from 5 to 4 values;
+!! - Area.InsuranceNo is read through the role House (the building whose
+!!   Footprint the land-cover object is), so only building areas carry one.
+
+MAPPING MODEL IlitownToCitymap (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Ilitown, Citymap;
+
+  TOPIC IlitownToCitymap =
+
+    ACTIVITY Y3_TrafoActivity =
+
+      TRANSFORMATION Y3_Trafo =
+        IN lc: Ilitown.Town.LandCover;
+        OUT area: Citymap.Landuse.Area;
+
+        MAP categoryMap =
+          "building" -> "settlement";
+          "street" -> "transport";
+          "grassland" -> "vegetation";
+          "wood" -> "vegetation";
+          "water" -> "water";
+        END categoryMap;
+
+        TRAFO_ACTION areaTrafo =
+          IN lc;
+          OUT area;
+          MAPPING
+            area->Geometry := lc->Geometry;
+            area->Category := ValueMapper.map(lc->Type, categoryMap);
+            area->InsuranceNo := lc->House->InsNumber;
+        END areaTrafo;
+
+      END Y3_Trafo;
+
+    END Y3_TrafoActivity;
+
+  END IlitownToCitymap;
+
+END IlitownToCitymap.

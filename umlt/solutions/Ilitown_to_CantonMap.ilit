@@ -1,0 +1,69 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise O.4, executed: the alignment of vocabulary A
+!! (Ilitown.LandCover.Type) with vocabulary B (CantonMap) as a UMLT mapping.
+!!   building  -> sealed_surface   skos:broadMatch  (B is broader)
+!!   street    -> sealed_surface   skos:broadMatch
+!!   grassland -> open_vegetation  skos:closeMatch  (B also covers shrubs, farmland)
+!!   water     -> water_body       skos:closeMatch  (B includes the reed belt)
+!!   wood      -> forest           only where the area is at least 500 m2;
+!!                                 smaller woods are not forest in the legal sense
+!!                                 and end up as open_vegetation - lossy, and the
+!!                                 20 m width of the definition is not checked at all.
+!!   orchard   is never produced: Ilitown has no concept for fruit trees on a
+!!             meadow; populating it needs additional data.
+
+MAPPING MODEL IlitownToCantonMap (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Ilitown, CantonMap;
+
+  TOPIC IlitownToCantonMap =
+
+    ACTIVITY O4_TrafoActivity =
+
+      TRANSFORMATION O4_Trafo =
+        IN lc: Ilitown.Town.LandCover WHERE lc->Type != #wood;
+        IN bigWood: Ilitown.Town.LandCover WHERE bigWood->Type == #wood AND Geometry.area(bigWood->Geometry) >= 500;
+        IN smallWood: Ilitown.Town.LandCover WHERE smallWood->Type == #wood AND Geometry.area(smallWood->Geometry) < 500;
+        OUT area: CantonMap.Landcover.LandCoverArea;
+        OUT forest: CantonMap.Landcover.LandCoverArea;
+        OUT smallArea: CantonMap.Landcover.LandCoverArea;
+
+        MAP vocabularyMap =
+          "building" -> "sealed_surface";
+          "street" -> "sealed_surface";
+          "grassland" -> "open_vegetation";
+          "water" -> "water_body";
+        END vocabularyMap;
+
+        TRAFO_ACTION landCoverTrafo =
+          IN lc;
+          OUT area;
+          MAPPING
+            area->Geometry := lc->Geometry;
+            area->Category := ValueMapper.map(lc->Type, vocabularyMap);
+        END landCoverTrafo;
+
+        TRAFO_ACTION forestTrafo =
+          IN bigWood;
+          OUT forest;
+          MAPPING
+            forest->Geometry := bigWood->Geometry;
+            forest->Category := #forest;
+        END forestTrafo;
+
+        TRAFO_ACTION smallWoodTrafo =
+          IN smallWood;
+          OUT smallArea;
+          MAPPING
+            smallArea->Geometry := smallWood->Geometry;
+            smallArea->Category := #open_vegetation;
+        END smallWoodTrafo;
+
+      END O4_Trafo;
+
+    END O4_TrafoActivity;
+
+  END IlitownToCantonMap;
+
+END IlitownToCantonMap.

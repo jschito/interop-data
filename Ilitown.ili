@@ -1,0 +1,41 @@
+INTERLIS 2.4;
+
+MODEL Ilitown(en) AT "http://www.gis.ethz.ch" VERSION "2022-11-04" =
+  IMPORTS UNQUALIFIED INTERLIS;
+  UNIT
+    Grads [gon] = 200.00 / PI [rad];
+  DOMAIN
+    PCoord = COORD 2560100.00 .. 2560130.00 [m], 
+                   1275500.00 .. 1275550.00 [m], 
+                     ROTATION 2 -> 1;         
+     
+TOPIC Town =
+
+    CLASS  LandCover =
+        Geometry: MANDATORY AREA WITH (STRAIGHTS, ARCS)
+         VERTEX PCoord WITHOUT OVERLAPS > 0.10;
+        Type: MANDATORY (building,street,grassland,water,wood);
+    END LandCover;
+
+    CLASS Building =
+        InsNumber: MANDATORY TEXT*8;
+        NumPos: MANDATORY PCoord;
+        NumOri: MANDATORY 0.00 .. 399.99 [gon];
+        NumHAli: HALIGNMENT;         
+        NumVAli: VALIGNMENT;                
+      UNIQUE InsNumber;    
+    END Building;
+
+    ASSOCIATION =
+        Footprint -- {1} LandCover;
+        House -- {0..1} Building;
+        MANDATORY CONSTRAINT 
+        Footprint -> Type == #building;
+    END;
+
+  END Town;
+
+END Ilitown.
+
+
+

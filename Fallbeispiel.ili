@@ -1,0 +1,65 @@
+INTERLIS 2.3;
+
+MODEL Fallbeispiel
+  AT "mailto:ce@eisenhutinformatik.ch"
+  VERSION "2023-03-14" =
+
+    UNIT
+      Grads = 200.0 / PI [INTERLIS.rad];
+      SquareMeters [m2] = (INTERLIS.m * INTERLIS.m);
+
+    DOMAIN
+      LKoord = COORD 2623000.00 .. 2626000.00, 1254000.00 .. 1257000.00,
+        ROTATION 2 -> 1;
+      SchriftOri = 0.0 .. 400.0 [Grads];
+      Status = (
+        gueltig,
+        projektiert);    
+
+    TOPIC Raumplanung =
+
+      CLASS Bauzone =
+        Zonentyp : MANDATORY (
+          Kernzone_K1,
+          Kernzone_K2,
+          Wohnzone_W1,
+          Wohnzone_WG2,
+          Oeffentliche_Werke_Anlagen,
+          Sport_Erholung);
+        Flaeche : MANDATORY 1 .. 999999999 [m2];
+        Geometrie : MANDATORY AREA WITH (STRAIGHTS, ARCS) VERTEX LKoord
+          WITHOUT OVERLAPS > 0.05;
+        GenGemeinde : MANDATORY INTERLIS.XMLDate;
+        GenKanton : MANDATORY INTERLIS.XMLDate;
+      END Bauzone;
+
+    END Raumplanung;
+
+    TOPIC Einzelobjekte =
+
+      CLASS Gebaeude =
+        Geometrie : MANDATORY SURFACE WITH (STRAIGHTS, ARCS) VERTEX LKoord
+          WITHOUT OVERLAPS > 0.00;
+        RegNrBaubewilligung : MANDATORY TEXT*9;
+        DatumBaubewilligung : MANDATORY INTERLIS.XMLDate;
+        Statusinfo : MANDATORY Status;
+      END Gebaeude;
+
+      CLASS Polizeinummer =
+        PolNummer : MANDATORY TEXT*4;
+        NumPos : MANDATORY LKoord;
+        NumOri : MANDATORY SchriftOri;
+        NumHAli : HALIGNMENT;
+        NumVAli : VALIGNMENT;
+      END Polizeinummer;
+
+      ASSOCIATION PolizeinummerObjekt =
+        Polizeinummer -- {0..*} Polizeinummer;
+        Objekt -- {1} Gebaeude;
+      END PolizeinummerObjekt;
+
+    END Einzelobjekte;
+
+  END Fallbeispiel.
+
+

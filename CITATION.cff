@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: >-
+  If you use these models or data in teaching or research, please cite the collection
+  as below, and the owner of the file you use as named in README.md.
+type: dataset
+title: "interop-data: INTERLIS models and exercise data for geodata interoperability"
+authors:
+  - family-names: Schito
+    given-names: Joram
+repository-code: "https://github.com/jschito/interop-data"
+keywords:
+  - INTERLIS
+  - interoperability
+  - geodata
+  - teaching

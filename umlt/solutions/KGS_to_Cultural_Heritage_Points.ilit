@@ -1,0 +1,52 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise M.7, Task 7 - the KGS part of Task 6 as a model-to-model
+!! mapping: KGS_PBC_V2_2 -> Cultural_Heritage_Points.
+!! - Task 1's selection (category A) is the WHERE of the input pin;
+!! - the canton needs no lookup table: CHCantonCode on both sides, so the value
+!!   is assigned as it is (in SQL: a join to kgs_NN.chcantoncode for dispname);
+!! - KGS category -> Significance is a value map; A.A and A.verstaerkter_Schutz
+!!   are both national;
+!! - what the target has no place for (object types, EGID, addresses, areas) is
+!!   listed by the checker as lost - SQL drops it without a word.
+!! The ISOS part is a mapping of its own, ISOS_to_Cultural_Heritage_Points.ilit:
+!! one mapping reads one source model.
+
+MAPPING MODEL KgsToHeritagePoints (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS KGS_PBC_V2_2, Cultural_Heritage_Points;
+
+  TOPIC KgsToHeritagePoints =
+
+    ACTIVITY M7_TrafoActivity =
+
+      TRANSFORMATION M7_Trafo =
+        IN o: KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt WHERE o->KGS_Kategorie == #A.A OR o->KGS_Kategorie == #A.verstaerkter_Schutz;
+        OUT point: Cultural_Heritage_Points.Heritage.HeritagePoint;
+
+        MAP significanceMap =
+          "A.A" -> "national";
+          "A.verstaerkter_Schutz" -> "national";
+          "B" -> "regional";
+        END significanceMap;
+
+        TRAFO_ACTION kgsTrafo =
+          IN o;
+          OUT point;
+          MAPPING
+            point->Source := #KGS;
+            point->SourceId := o->Objekt_Nr;
+            point->Description := o->Beschreibung;
+            point->Canton := o->Kanton;
+            point->Municipality := o->Gemeinde;
+            point->Significance := ValueMapper.map(o->KGS_Kategorie, significanceMap);
+            point->Position := o->Punktkoordinate;
+        END kgsTrafo;
+
+      END M7_Trafo;
+
+    END M7_TrafoActivity;
+
+  END KgsToHeritagePoints;
+
+END KgsToHeritagePoints.

@@ -1,0 +1,88 @@
+INTERLIS 2.3;
+
+!! Solution of Aufgabe 8 of the INTERLIS course (Module 1, C. Eisenhut) -
+!! Beispiel_GINA_Model -> Fallbeispiel. The German original of Exercise F.3
+!! (and the 2017 variant in Exercise F), used with permission for teaching.
+!! - Every surface is built from boundary lines and a label point
+!!   (Topo.areabuilder) and shifted from LV03 to LV95 (Geometry.translate):
+!!   an offset exact to about a metre, not a datum transformation.
+!! - Bauzone: the zone text becomes the enumeration Zonentyp, Flaeche is the
+!!   area in m2, the dates YYYYMMDD become INTERLIS.XMLDate.
+!! - Polizeinummer: NumOri is mandatory but has no source value. It is the
+!!   orientation of the number's label in gon; 0.0 is the constant the printed
+!!   solution of Exercise E.2 uses. Alignment Center/Base as there.
+!! - The police numbers keep their building through the role.
+
+MAPPING MODEL GinaToFallbeispiel (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Beispiel_GINA_Model, Fallbeispiel;
+
+  TOPIC GinaToFallbeispiel =
+
+    ACTIVITY A8_TrafoActivity =
+
+      TRANSFORMATION A8_Trafo =
+        IN z: Beispiel_GINA_Model.Features.bauzone;
+        IN zg: Beispiel_GINA_Model.Features.bauzone_geom;
+        IN g: Beispiel_GINA_Model.Features.gebaeude;
+        IN gg: Beispiel_GINA_Model.Features.gebaeude_geom;
+        IN p: Beispiel_GINA_Model.Features.polnum;
+        OUT Bauzone: Fallbeispiel.Raumplanung.Bauzone;
+        OUT Gebaeude: Fallbeispiel.Einzelobjekte.Gebaeude;
+        OUT Polizeinummer: Fallbeispiel.Einzelobjekte.Polizeinummer;
+
+        MAP zoneMap =
+          "Kernzone K2" -> "Kernzone_K2";
+          "Oeffentliche Werke Anlagen" -> "Oeffentliche_Werke_Anlagen";
+          "Sport Erholung" -> "Sport_Erholung";
+          "Wohnzone W1" -> "Wohnzone_W1";
+          "Wohnzone WG2" -> "Wohnzone_WG2";
+        END zoneMap;
+
+        MAP statusMap =
+          "gueltig" -> "gueltig";
+          "projektiert" -> "projektiert";
+        END statusMap;
+
+        TRAFO_ACTION zoneTrafo =
+          IN z;
+          IN zg;
+          OUT Bauzone;
+          MAPPING
+            Bauzone->Zonentyp := ValueMapper.map(z->zone, zoneMap);
+            Bauzone->Flaeche := Math.round(Geometry.area(Topo.areabuilder(zg->geom, z->geom)));
+            Bauzone->Geometrie := Geometry.translate(Topo.areabuilder(zg->geom, z->geom), 2000000, 1000000);
+            Bauzone->GenGemeinde := Date.toXmlDate(z->gengem, "YYYYMMDD");
+            Bauzone->GenKanton := Date.toXmlDate(z->genkant, "YYYYMMDD");
+        END zoneTrafo;
+
+        TRAFO_ACTION buildingTrafo =
+          IN g;
+          IN gg;
+          OUT Gebaeude;
+          MAPPING
+            Gebaeude->Geometrie := Geometry.translate(Topo.areabuilder(gg->geom, g->geom), 2000000, 1000000);
+            Gebaeude->RegNrBaubewilligung := g->regnrb;
+            Gebaeude->DatumBaubewilligung := Date.toXmlDate(g->datumb, "YYYYMMDD");
+            Gebaeude->Statusinfo := ValueMapper.map(g->status, statusMap);
+        END buildingTrafo;
+
+        TRAFO_ACTION numberTrafo =
+          IN p;
+          OUT Polizeinummer;
+          MAPPING
+            Polizeinummer->PolNummer := p->polnum;
+            Polizeinummer->NumPos := Geometry.translate(p->numpos, 2000000, 1000000);
+            Polizeinummer->NumOri := 0.0;
+            Polizeinummer->NumHAli := #Center;
+            Polizeinummer->NumVAli := #Base;
+            Polizeinummer->Objekt := p->NumeriertesGebaeude;
+        END numberTrafo;
+
+      END A8_Trafo;
+
+    END A8_TrafoActivity;
+
+  END GinaToFallbeispiel;
+
+END GinaToFallbeispiel.

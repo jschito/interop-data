@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ili:transfer xmlns:ili="http://www.interlis.ch/xtf/2.4/INTERLIS"
+              xmlns:geom="http://www.interlis.ch/geometry/1.0"
+              xmlns="http://www.interlis.ch/xtf/2.4/Ilitown">
+  <ili:headersection>
+    <ili:models>
+      <ili:model>Ilitown</ili:model>
+    </ili:models>
+    <ili:sender>eth_ikg</ili:sender>
+  </ili:headersection>
+  <ili:datasection>
+    <Town ili:bid="1001">
+      <LandCover ili:tid="701"> <!--Wald oben links-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275537.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560110.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560113.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>
+		<geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>  
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>wood</Type>
+      </LandCover>
+      <LandCover ili:tid="702"> <!--Wiese oben-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275537.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275527.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>
+		<geom:coord><geom:c1>2560113.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord> 
+		<geom:coord><geom:c1>2560110.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord> 
+		<geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275537.00</geom:c2></geom:coord>
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>grassland</Type>
+      </LandCover>
+      <LandCover ili:tid="703"> <!--Bach links-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275527.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275536.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275527.00</geom:c2></geom:coord>  
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>water</Type>
+      </LandCover>
+      <LandCover ili:tid="704"> <!--grosse Wiese unten-->
+        <Geometry>
+          <geom:surface><geom:exterior>  <!--Wiese-->
+              <geom:polyline>
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275536.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560100.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>  
+              </geom:polyline>
+            </geom:exterior><geom:interior>  <!--Haus oben-->
+              <geom:polyline>
+                <geom:coord><geom:c1>2560106.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560106.00</geom:c1><geom:c2>1275520.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560114.00</geom:c1><geom:c2>1275520.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560114.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560106.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>  
+              </geom:polyline>
+            </geom:interior><geom:interior> <!--Haus unten-->
+              <geom:polyline>
+                <geom:coord><geom:c1>2560104.00</geom:c1><geom:c2>1275514.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560104.00</geom:c1><geom:c2>1275504.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560110.00</geom:c1><geom:c2>1275504.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560110.00</geom:c1><geom:c2>1275514.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560104.00</geom:c1><geom:c2>1275514.00</geom:c2></geom:coord>  
+              </geom:polyline>
+            </geom:interior></geom:surface>
+	</Geometry>
+	<Type>grassland</Type>
+      </LandCover>
+      <LandCover ili:tid="705"> <!--Haus oben-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560106.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560106.00</geom:c1><geom:c2>1275520.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560114.00</geom:c1><geom:c2>1275520.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560114.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560106.00</geom:c1><geom:c2>1275524.00</geom:c2></geom:coord> 
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>building</Type>
+      </LandCover>
+      <LandCover ili:tid="706"> <!--Haus unten-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560104.00</geom:c1><geom:c2>1275514.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560104.00</geom:c1><geom:c2>1275504.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560110.00</geom:c1><geom:c2>1275504.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560110.00</geom:c1><geom:c2>1275514.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560104.00</geom:c1><geom:c2>1275514.00</geom:c2></geom:coord>   
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>building</Type>
+      </LandCover>
+      <LandCover ili:tid="707"> <!--street-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275536.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275543.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560118.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>   
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>street</Type>
+      </LandCover>
+      <LandCover ili:tid="708"> <!--Wiese oben rechts-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275543.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275544.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275550.00</geom:c2></geom:coord>   
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>grassland</Type>
+      </LandCover>
+      <LandCover ili:tid="709"> <!--Bach rechts-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275543.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275542.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275544.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275543.00</geom:c2></geom:coord>   
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>water</Type>
+      </LandCover>
+      <LandCover ili:tid="710"> <!--Wiese rechts-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560125.00</geom:c1><geom:c2>1275510.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560125.00</geom:c1><geom:c2>1275520.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275530.00</geom:c2></geom:coord>  
+				<geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275542.00</geom:c2></geom:coord> 
+				<geom:coord><geom:c1>2560122.00</geom:c1><geom:c2>1275540.00</geom:c2></geom:coord>
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>grassland</Type>
+      </LandCover>
+      <LandCover ili:tid="711"> <!--Wald rechts-->
+        <Geometry>
+          <geom:surface><geom:exterior>
+              <geom:polyline>
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275530.00</geom:c2></geom:coord>  
+                <geom:coord><geom:c1>2560125.00</geom:c1><geom:c2>1275520.00</geom:c2></geom:coord>
+                <geom:coord><geom:c1>2560125.00</geom:c1><geom:c2>1275510.00</geom:c2></geom:coord> 
+                <geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275500.00</geom:c2></geom:coord>
+				<geom:coord><geom:c1>2560130.00</geom:c1><geom:c2>1275530.00</geom:c2></geom:coord>
+              </geom:polyline>
+            </geom:exterior></geom:surface>
+	</Geometry>
+	<Type>wood</Type>
+      </LandCover>
+      <Building ili:tid="801">
+        <InsNumber>101</InsNumber>
+        <NumPos>
+          <geom:coord><geom:c1>2560108.00</geom:c1><geom:c2>1275505.00</geom:c2></geom:coord>
+        </NumPos>
+        <NumOri>000.00</NumOri>
+        <NumHAli>Center</NumHAli>
+        <NumVAli>Bottom</NumVAli>
+        <Footprint ili:ref="706"/>
+      </Building>
+      <Building ili:tid="802">
+        <InsNumber>102</InsNumber>
+        <NumPos>
+          <geom:coord><geom:c1>2560114.00</geom:c1><geom:c2>1275522.00</geom:c2></geom:coord>
+        </NumPos>
+        <NumOri>100.00</NumOri>
+        <NumHAli>Right</NumHAli>
+        <NumVAli>Half</NumVAli>
+        <Footprint ili:ref="705"/>
+      </Building>
+    </Town>
+    </ili:datasection>
+</ili:transfer>

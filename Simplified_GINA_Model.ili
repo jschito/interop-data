@@ -1,0 +1,30 @@
+INTERLIS 2.3;
+
+MODEL Simplified_GINA_Model
+  AT "mailto:jschito@ethz.ch"
+  VERSION "2025-11-25" =
+
+    DOMAIN
+      LocKoord = COORD 623000.00 .. 626000.00, 254000.00 .. 257000.00,
+        ROTATION 2 -> 1;
+
+
+    TOPIC Features =
+
+      CLASS construction_zone_geom =
+        geom : POLYLINE WITH (STRAIGHTS) VERTEX LocKoord
+          WITHOUT OVERLAPS > 0.05;
+      END construction_zone_geom;
+      
+      CLASS construction_zone =
+        geom : LocKoord;
+        zone : TEXT*30;
+        gengem : TEXT*8;
+        genkant : TEXT*8;
+      END construction_zone;
+
+    END Features;
+
+  END Simplified_GINA_Model.
+
+

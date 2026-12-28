@@ -1,0 +1,60 @@
+INTERLIS 2.3;
+
+MODEL Police_Buildings
+  AT "http://www.gis.ethz.ch"
+  VERSION "2021-12-09" =
+
+  IMPORTS UNQUALIFIED INTERLIS;
+
+  UNIT
+    Grads [gon] = 200.00 / PI [rad];
+	
+    DOMAIN
+      LocCoord = COORD 2623000.00 .. 2626000.00,
+                       1254000.00 .. 1257000.00,
+                       ROTATION 2 -> 1;
+	  TextOri = 0.0 .. 399.9 [gon];
+
+    TOPIC Features =
+
+      CLASS ConstructionZone_geom =
+        geom : POLYLINE WITH (STRAIGHTS) VERTEX LocCoord WITHOUT OVERLAPS > 0.05;
+      END ConstructionZone_geom;
+      
+      CLASS ConstructionZone =
+        Ident: 1..9999;
+        geom : LocCoord;
+        zone : TEXT*30;
+        gengem : TEXT*8;
+        genkant : TEXT*8;
+      UNIQUE Ident;
+	  END ConstructionZone;
+
+      CLASS Buildings_geom =
+        geom : POLYLINE WITH (STRAIGHTS) VERTEX LocCoord WITHOUT OVERLAPS > 0.00;
+      END Buildings_geom;
+      
+      CLASS Buildings =
+        geom : LocCoord;
+        id : TEXT*10;
+        regnrb : TEXT*9;
+        datumb : TEXT*8;
+        status : TEXT*15;
+      UNIQUE id;
+      END Buildings;
+
+      CLASS PoliceStation =
+	    Ident: 1..9999;
+	    pos: LocCoord;
+	    code: TEXT*4;
+	  UNIQUE Ident;
+	  END PoliceStation;
+
+	  ASSOCIATION PoliceStationGebAssoc =
+	    numberedBuilding -<#> {1} Buildings;
+	    assignedPoliceStationCode -- {1} PoliceStation;
+	  END PoliceStationGebAssoc;
+
+    END Features;
+
+  END Police_Buildings.

@@ -1,0 +1,57 @@
+INTERLIS 2.3;
+
+/* Demo source model for the page "Semantic transformation" (UMLT / mdWFS).
+
+   A cantonal register of campsites, modelled the way a system that grew over
+   decades would hold it: perimeters as boundary lines plus a label point,
+   categories as numeric codes, dates and lists as free text.
+
+   Not used in any exercise. Its counterpart is Tourism_Map.ili. */
+
+MODEL Camp_Register (en)
+  AT "http://www.gis.ethz.ch"
+  VERSION "2026-11-19" =
+
+    UNIT
+      SquareMeter [m2] = (INTERLIS.m * INTERLIS.m);
+      Are [a] = 100 [m2];
+
+    DOMAIN
+      RegCoord = COORD 2680000.00 .. 2690000.00,
+                       1240000.00 .. 1250000.00,
+                       ROTATION 2 -> 1;
+
+    TOPIC Register =
+
+      !! The perimeter of a site is not stored with the site: all boundary
+      !! lines lie here, and a site only knows a point inside its perimeter.
+      CLASS site_boundary =
+        geom : MANDATORY POLYLINE WITH (STRAIGHTS) VERTEX RegCoord;
+      END site_boundary;
+
+      CLASS operator =
+        op_name : MANDATORY TEXT*40;
+        phone : TEXT*20;
+      END operator;
+
+      CLASS site =
+        label : MANDATORY RegCoord;
+        site_no : MANDATORY TEXT*6;
+        name : MANDATORY TEXT*40;
+        !! 0 = closed down, 1 = simple ... 5 = five stars
+        cat : MANDATORY 0 .. 5;
+        size_a : 0.00 .. 99999.00 [a];
+        !! opening day of the season, written YYYYMMDD
+        open_from : TEXT*8;
+        !! what the site offers, separated by semicolons
+        facilities : TEXT*60;
+      END site;
+
+      ASSOCIATION siteOperator =
+        run_by -- {1} operator;
+        runs -- {0..*} site;
+      END siteOperator;
+
+    END Register;
+
+  END Camp_Register.

@@ -1,0 +1,79 @@
+INTERLIS 2.3;
+
+!! Demo mapping for the page "Semantic transformation".
+!! Camp_Register (how a register holds campsites) -> Tourism_Map (how a
+!! tourism office publishes them). Every construct of UMLT appears once:
+!!
+!!   WHERE                 closed-down sites are not published
+!!   MAP + ValueMapper     five numeric codes become four words (not reversible)
+!!   Topo.areabuilder      boundary lines + label point become one surface
+!!   convertUnit           ares become hectares; the units come from the models
+!!   Date.toXmlDate        a date written as text becomes a date
+!!   String.split          one site becomes several Facility objects (1:n)
+!!   a role assignment     the association to the provider is carried over
+
+MAPPING MODEL CampRegisterToTourismMap (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-19" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Camp_Register, Tourism_Map;
+
+  TOPIC CampRegisterToTourismMap =
+
+    ACTIVITY CampTrafoActivity =
+
+      TRANSFORMATION CampTrafo =
+        IN site: Camp_Register.Register.site WHERE site->cat > 0;;
+        IN boundary: Camp_Register.Register.site_boundary;
+        IN operator: Camp_Register.Register.operator;
+        OUT Campsite: Tourism_Map.Camping.Campsite;
+        OUT Facility: Tourism_Map.Camping.Facility;
+        OUT Provider: Tourism_Map.Camping.Provider;
+
+        MAP comfortMap =
+          1 -> "basic";
+          2 -> "standard";
+          3 -> "standard";
+          4 -> "comfort";
+          5 -> "luxury";
+        END comfortMap;
+
+        TRAFO_ACTION providerTrafo =
+          IN operator;
+          OUT Provider;
+          MAPPING
+            Provider->Name := operator->op_name;
+        END providerTrafo;
+
+        TRAFO_ACTION campsiteTrafo =
+          IN site;
+          IN boundary;
+          OUT Campsite;
+          OUT Facility;
+          MAPPING
+            Campsite->Perimeter := Topo.areabuilder(boundary->geom, site->label);
+            Campsite->Name := site->name;
+            Campsite->Category := ValueMapper.map(site->cat, comfortMap);
+            Campsite->Size := convertUnit(site->size_a);
+            Campsite->SeasonStart := Date.toXmlDate(site->open_from, "YYYYMMDD");
+            Campsite->Provider := site->run_by;
+            Facility->Kind := String.split(site->facilities, ";");
+        END campsiteTrafo;
+
+        CONTROLFLOW
+          START_FLOW --- providerTrafo;
+          providerTrafo --- campsiteTrafo;
+          campsiteTrafo --- END_FLOW;
+        DATAFLOW
+          operator --- providerTrafo.operator;
+          providerTrafo.Provider --- Provider;
+          site --- campsiteTrafo.site;
+          boundary --- campsiteTrafo.boundary;
+          campsiteTrafo.Campsite --- Campsite;
+          campsiteTrafo.Facility --- Facility;
+
+      END CampTrafo;
+
+    END CampTrafoActivity;
+
+  END CampRegisterToTourismMap;
+
+END CampRegisterToTourismMap.

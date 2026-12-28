@@ -1,0 +1,89 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise F.3 - staff only.
+!! Police_Buildings -> Zone_Plan: the semantic transformation that the F.3 FME
+!! workspace performs, written as UMLT. Run on Police_Buildings_Data.xml it
+!! yields the same object counts as the FME result (output.xtf): 37
+!! ConstructionZone, 1 RecoverZone, 225 Buildings, 225 PoliceStation.
+!!
+!! - Every surface is built from boundary lines and a label point
+!!   (Topo.areabuilder): ConstructionZone_geom + ConstructionZone, and
+!!   Buildings_geom + Buildings.
+!! - The zones are split by their text: "Sport_Erholung" becomes a RecoverZone,
+!!   everything else a ConstructionZone.
+!! - The source zones carry no Ident; the target's Ident is optional and stays
+!!   empty, as in the FME result.
+!! - The police stations keep their building through the role.
+
+MAPPING MODEL PoliceBuildingsToZonePlan (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Police_Buildings, Zone_Plan;
+
+  TOPIC PoliceBuildingsToZonePlan =
+
+    ACTIVITY F3_TrafoActivity =
+
+      TRANSFORMATION F3_Trafo =
+        IN cz: Police_Buildings.Features.ConstructionZone WHERE cz->zone != "Sport_Erholung";
+        IN rz: Police_Buildings.Features.ConstructionZone WHERE rz->zone == "Sport_Erholung";
+        IN czg: Police_Buildings.Features.ConstructionZone_geom;
+        IN b: Police_Buildings.Features.Buildings;
+        IN bg: Police_Buildings.Features.Buildings_geom;
+        IN ps: Police_Buildings.Features.PoliceStation;
+        OUT ConstructionZone: Zone_Plan.UsageZone.ConstructionZone;
+        OUT RecoverZone: Zone_Plan.UsageZone.RecoverZone;
+        OUT Buildings: Zone_Plan.Constructions.Buildings;
+        OUT PoliceStation: Zone_Plan.Constructions.PoliceStation;
+
+        TRAFO_ACTION zoneTrafo =
+          IN cz;
+          IN czg;
+          OUT ConstructionZone;
+          MAPPING
+            ConstructionZone->Ident := cz->Ident;
+            ConstructionZone->geom := Topo.areabuilder(czg->geom, cz->geom);
+            ConstructionZone->zone := cz->zone;
+            ConstructionZone->gengem := cz->gengem;
+            ConstructionZone->genkant := cz->genkant;
+        END zoneTrafo;
+
+        TRAFO_ACTION recoverTrafo =
+          IN rz;
+          IN czg;
+          OUT RecoverZone;
+          MAPPING
+            RecoverZone->Ident := rz->Ident;
+            RecoverZone->geom := Topo.areabuilder(czg->geom, rz->geom);
+            RecoverZone->gengem := rz->gengem;
+            RecoverZone->genkant := rz->genkant;
+        END recoverTrafo;
+
+        TRAFO_ACTION buildingTrafo =
+          IN b;
+          IN bg;
+          OUT Buildings;
+          MAPPING
+            Buildings->geom := Topo.areabuilder(bg->geom, b->geom);
+            Buildings->id := b->id;
+            Buildings->regnrb := b->regnrb;
+            Buildings->datumb := b->datumb;
+            Buildings->status := b->status;
+        END buildingTrafo;
+
+        TRAFO_ACTION stationTrafo =
+          IN ps;
+          OUT PoliceStation;
+          MAPPING
+            PoliceStation->Ident := ps->Ident;
+            PoliceStation->numpos := ps->pos;
+            PoliceStation->code := ps->code;
+            PoliceStation->numberedBuilding := ps->numberedBuilding;
+        END stationTrafo;
+
+      END F3_Trafo;
+
+    END F3_TrafoActivity;
+
+  END PoliceBuildingsToZonePlan;
+
+END PoliceBuildingsToZonePlan.

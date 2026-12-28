@@ -1,0 +1,43 @@
+INTERLIS 2.3;
+
+MODEL Police_Buildings_Target
+  AT "http://www.gis.ethz.ch"
+  VERSION "2021-12-09" =
+
+    UNIT
+      Grads = 200.0 / PI [INTERLIS.rad];
+	  SquareMeters [m2] = (INTERLIS.m * INTERLIS.m);
+
+    DOMAIN
+      LCoord = COORD 2623000.00 .. 2626000.00,
+                     1254000.00 .. 1257000.00,
+                     ROTATION 2 -> 1;
+      TextOri = 0.0 .. 400.0 [Grads];
+      Status = (valid, projected);  
+
+    TOPIC SingleObjects =
+
+      CLASS Building =
+        Geometry : MANDATORY SURFACE WITH (STRAIGHTS, ARCS)
+          VERTEX LCoord WITHOUT OVERLAPS > 0.1;
+        RegNrBuildingPermit : MANDATORY TEXT*9;
+        DateBuildingPermit : MANDATORY INTERLIS.XMLDate;
+        Statusinfo : MANDATORY Status;
+      END Building;
+
+      CLASS PoliceNumber =
+        PolNumber : MANDATORY TEXT*4;
+        NumPos : MANDATORY LCoord;
+        NumOri : MANDATORY TextOri;
+        NumHAli : HALIGNMENT;
+        NumVAli : VALIGNMENT;
+      END PoliceNumber;
+
+      ASSOCIATION PoliceNumberObject =
+        PolNum -- {0..*} PoliceNumber;
+        Object -- {1} Building;
+      END PoliceNumberObject;
+
+    END SingleObjects;
+
+  END Police_Buildings_Target.

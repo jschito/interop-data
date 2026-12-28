@@ -1,0 +1,47 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise M.7, Task 7 - the ISOS part of Task 6 as a model-to-model
+!! mapping: ISOS_V2 -> Cultural_Heritage_Points.
+!! - The input pin is the EXTENDED class ISOS_V2.ISOS.Ortsbild: the sites with a
+!!   full description. Its base class ISOS_V2.ISOSBase.Ortsbild would read all
+!!   sites; in SQL the same choice is the table isos_v2isos_ortsbild.
+!! - kantone and gemeinde are BAGs of structures. A path through a BAG reads its
+!!   first element: a site lies in one canton (none lies in two), and
+!!   the target model holds one canton code. The municipalities are all listed
+!!   with String.join - the counterpart of STRING_AGG in Task 6; nine sites lie in
+!!   two or three municipalities.
+!! - name is a MultilingualText; it is read as text (the name without language).
+!! - Every ISOS site is of national significance (see the target model).
+
+MAPPING MODEL IsosToHeritagePoints (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-21" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS ISOS_V2, Cultural_Heritage_Points;
+
+  TOPIC IsosToHeritagePoints =
+
+    ACTIVITY M7_IsosActivity =
+
+      TRANSFORMATION M7_IsosTrafo =
+        IN s: ISOS_V2.ISOS.Ortsbild;
+        OUT point: Cultural_Heritage_Points.Heritage.HeritagePoint;
+
+        TRAFO_ACTION isosTrafo =
+          IN s;
+          OUT point;
+          MAPPING
+            point->Source := #ISOS;
+            point->SourceId := s->id;
+            point->Description := s->name;
+            point->Canton := s->kantone->code;
+            point->Municipality := String.join(s->gemeinde->name, ", ");
+            point->Significance := #national;
+            point->Position := s->koordinaten;
+        END isosTrafo;
+
+      END M7_IsosTrafo;
+
+    END M7_IsosActivity;
+
+  END IsosToHeritagePoints;
+
+END IsosToHeritagePoints.

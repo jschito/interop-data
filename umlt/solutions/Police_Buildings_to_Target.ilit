@@ -1,0 +1,82 @@
+INTERLIS 2.3;
+
+!! Solution of Exercise E.2 - staff only.
+!! Police_Buildings -> Police_Buildings_Target, following the activity diagram
+!! of the printed solution: the label point of a building lies inside the
+!! surface that the boundary lines enclose (virtual association), the surface
+!! is built with AreaBuilder, and the police numbers keep their building.
+!!
+!! Split into one action per target class, as Staub (2009, ch. 6.1, item 6)
+!! recommends; the printed solution draws both in one box.
+!!
+!! Since 2026-11-20 the source is the original model of Exercise F.3
+!! (Police_Buildings 2021-12-09: Buildings, Buildings_geom, PoliceStation)
+!! and its real data, Police_Buildings_Data.xml.
+
+MAPPING MODEL PoliceBuildingsToTarget (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Police_Buildings, Police_Buildings_Target;
+
+  TOPIC PoliceBuildingsToTarget =
+
+    ACTIVITY PB_TrafoActivity =
+
+      TRANSFORMATION PB_Trafo =
+        IN bld: Police_Buildings.Features.Buildings;
+        IN bldg: Police_Buildings.Features.Buildings_geom;
+        IN poln: Police_Buildings.Features.PoliceStation;
+        OUT Building: Police_Buildings_Target.SingleObjects.Building;
+        OUT PoliceNumber: Police_Buildings_Target.SingleObjects.PoliceNumber;
+
+        VIRTUAL ASSOCIATION buildingOutline =
+          labelPoint -- {1} bld;
+          outline -- {1..*} bldg;
+          WHERE bld->geom INSIDE AreaBuilder(bldg->geom);
+        END buildingOutline;
+
+        MAP statusMap =
+          "gueltig" -> "valid";
+          "projektiert" -> "projected";
+        END statusMap;
+
+        TRAFO_ACTION buildingTrafo =
+          IN bld;
+          IN bldg;
+          OUT Building;
+          MAPPING
+            Building->Geometry := AreaBuilder(bldg->geom);
+            Building->RegNrBuildingPermit := bld->regnrb;
+            Building->DateBuildingPermit := Date.toXmlDate(bld->datumb, "YYYYMMDD");
+            Building->Statusinfo := ValueMapper.map(bld->status, statusMap);
+        END buildingTrafo;
+
+        TRAFO_ACTION policeNumberTrafo =
+          IN poln;
+          OUT PoliceNumber;
+          MAPPING
+            PoliceNumber->PolNumber := poln->code;
+            PoliceNumber->NumPos := poln->pos;
+            PoliceNumber->NumOri := 0.0;
+            PoliceNumber->NumHAli := #Center;
+            PoliceNumber->NumVAli := #Base;
+            PoliceNumber->Object := poln->numberedBuilding;
+        END policeNumberTrafo;
+
+        CONTROLFLOW
+          START_FLOW --- buildingTrafo;
+          buildingTrafo --- policeNumberTrafo;
+          policeNumberTrafo --- END_FLOW;
+        DATAFLOW
+          bld --- buildingTrafo.bld;
+          bldg --- buildingTrafo.bldg;
+          buildingTrafo.Building --- Building;
+          poln --- policeNumberTrafo.poln;
+          policeNumberTrafo.PoliceNumber --- PoliceNumber;
+
+      END PB_Trafo;
+
+    END PB_TrafoActivity;
+
+  END PoliceBuildingsToTarget;
+
+END PoliceBuildingsToTarget.

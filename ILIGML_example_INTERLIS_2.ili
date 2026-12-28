@@ -1,0 +1,40 @@
+INTERLIS 2.3;
+MODEL Beispiel (de)
+AT "mailto:ceis@localhost"
+VERSION "2008-03-31" =
+	DOMAIN
+	
+	LKoord = COORD 100.00 .. 300.00, 
+	               100.00 .. 300.00;
+				   
+	TOPIC Bodenbedeckung =
+		CLASS BoFlaechen =
+		Art : MANDATORY (
+			Gebaeude,
+			befestigt,
+			humusiert,
+			Gewaesser,
+			bestockt,
+			vegetationslos);
+		Form : MANDATORY AREA WITH (ARCS,STRAIGHTS) VERTEX Beispiel.LKoord 
+		WITHOUT OVERLAPS>0.10;
+		END BoFlaechen;
+		
+		CLASS Strasse =
+			Achse : MANDATORY POLYLINE WITH (ARCS,STRAIGHTS) VERTEX LKoord;
+		END Strasse;
+		
+		CLASS Gebaeude =
+			PositionHauseingang : LKoord;
+			AssNr : MANDATORY TEXT*6;
+			UNIQUE AssNr;
+		END Gebaeude;
+		
+		ASSOCIATION GebaeudeFlaeche =
+			Gebaeude -- {0..*} Gebaeude;
+			Flaeche -- {1} BoFlaechen;
+		END GebaeudeFlaeche;
+		
+	END Bodenbedeckung;
+	
+END Beispiel.

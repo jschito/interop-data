@@ -1,0 +1,41 @@
+INTERLIS 2.3;
+
+/* Source model for the example of the page "Full MDDTWR": the farm shops of the
+   City of Zurich as the open-data shapefile delivers them
+   (stzh.poi_bauernhofladen_view, CC0, "Quelle: Stadt Zürich").
+   It describes the file - MDDTWR step 3 - so it carries only the fields worth
+   carrying on; the other ~45 fields are dropped by the one-to-one processor.
+   The attributes have English names; the import rules of the example rename the
+   shapefile's German fields (adresse -> address, plz -> postcode, ort -> town,
+   eigentum -> ownership, direktverm -> direct_sales, www -> website).
+   The enumeration values are the codes found in the file (Privat/Stadt, JA/NEIN):
+   they are data, and turning them into English values is the job of the mapping.
+   Compare Farmer_Stores.ili of Exercise F.2, which describes the same file with
+   only four attributes. */
+
+MODEL Farm_Shops_ZH (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-21" =
+
+  DOMAIN
+    LV95_3D = COORD 2480000.000 .. 2840000.000 [INTERLIS.m],
+                    1070000.000 .. 1300000.000 [INTERLIS.m],
+                       -200.000 ..    5000.000 [INTERLIS.m],
+                    ROTATION 2 -> 1;
+
+  TOPIC Shops =
+
+    CLASS FarmShop =
+      geom : MANDATORY LV95_3D;
+      poi_id : MANDATORY TEXT*20;
+      name : MANDATORY TEXT*100;
+      address : TEXT*70;
+      postcode : TEXT*4;
+      town : TEXT*40;
+      ownership : (Privat, Stadt);
+      direct_sales : (JA, NEIN);
+      website : TEXT*200;
+    UNIQUE poi_id;
+    END FarmShop;
+
+  END Shops;
+
+END Farm_Shops_ZH.

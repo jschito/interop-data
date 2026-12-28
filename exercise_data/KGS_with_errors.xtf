@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Exercise file for INTERLIS validation - CONTAINS DELIBERATE ERRORS.
+
+  Model: KGS_PBC_V2_2 (Swiss inventory of cultural property of national and
+  regional importance). The file is written by hand and kept small on purpose,
+  so that it can be read completely in class.
+
+  Built-in errors (explained in shared_data/exercise_data/README.md):
+    KGS_NR90001  - valid, serves as the reference
+    KGS_NR90002  - mandatory attribute Beschreibung is missing
+    KGS_NR90003  - mandatory attribute Beschreibung is missing (same kind of error!)
+    KGS_NR90004  - KGS_Kategorie has the value C, which the model does not know
+    KGS_NR90005  - Objekt_Nr 99999 lies outside 1 .. 89999
+    KGS_NR90006  - mandatory attribute Punktkoordinate is missing
+    IMG90001     - violates a MANDATORY CONSTRAINT: neither Fotograf nor Copyright
+
+  90002 and 90003 have the same error: the report must group them as one
+  kind of error with the count 2, not show them as two separate
+  problems.
+-->
+<TRANSFER xmlns="http://www.interlis.ch/INTERLIS2.3">
+<HEADERSECTION SENDER="Course Interoperability of GIS" VERSION="2.3">
+<MODELS>
+<MODEL NAME="KGS_PBC_V2_2" VERSION="2025-01-07" URI="https://models.geo.admin.ch/BABS/"></MODEL>
+</MODELS>
+</HEADERSECTION>
+<DATASECTION>
+<KGS_PBC_V2_2.KGS_Inventar BID="b001">
+
+<!-- 1: gültig — alle Pflichtattribute vorhanden und im Wertebereich -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt TID="KGS_NR90001">
+<Punktkoordinate><COORD><C1>2683000.000</C1><C2>1247000.000</C2></COORD></Punktkoordinate>
+<KGS_Kategorie>A.A</KGS_Kategorie>
+<Objekt_Nr>80001</Objekt_Nr>
+<Beschreibung>Beispielobjekt, vollständig erfasst</Beschreibung>
+<Gemeinde>Zürich</Gemeinde>
+<Kanton>ZH</Kanton>
+<Objektart><KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef><Reference REF="1001"></Reference></KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef></Objektart>
+<Signatur_Typ>Punktobjekt</Signatur_Typ>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt>
+
+<!-- 2: Beschreibung fehlt (MANDATORY TEXT*1000) -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt TID="KGS_NR90002">
+<Punktkoordinate><COORD><C1>2683100.000</C1><C2>1247100.000</C2></COORD></Punktkoordinate>
+<KGS_Kategorie>B</KGS_Kategorie>
+<Objekt_Nr>80002</Objekt_Nr>
+<Gemeinde>Winterthur</Gemeinde>
+<Kanton>ZH</Kanton>
+<Objektart><KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef><Reference REF="1001"></Reference></KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef></Objektart>
+<Signatur_Typ>Punktobjekt</Signatur_Typ>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt>
+
+<!-- 3: dieselbe Fehlerart wie 2 — muss im Bericht gruppiert werden -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt TID="KGS_NR90003">
+<Punktkoordinate><COORD><C1>2683200.000</C1><C2>1247200.000</C2></COORD></Punktkoordinate>
+<KGS_Kategorie>B</KGS_Kategorie>
+<Objekt_Nr>80003</Objekt_Nr>
+<Gemeinde>Uster</Gemeinde>
+<Kanton>ZH</Kanton>
+<Objektart><KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef><Reference REF="1001"></Reference></KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef></Objektart>
+<Signatur_Typ>Punktobjekt</Signatur_Typ>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt>
+
+<!-- 4: KGS_Kategorie C existiert in der ENUMERATION nicht (nur A.A, A.verstaerkter_Schutz, B) -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt TID="KGS_NR90004">
+<Punktkoordinate><COORD><C1>2683300.000</C1><C2>1247300.000</C2></COORD></Punktkoordinate>
+<KGS_Kategorie>C</KGS_Kategorie>
+<Objekt_Nr>80004</Objekt_Nr>
+<Beschreibung>Kategorie liegt ausserhalb der Aufzählung</Beschreibung>
+<Gemeinde>Dietikon</Gemeinde>
+<Kanton>ZH</Kanton>
+<Objektart><KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef><Reference REF="1001"></Reference></KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef></Objektart>
+<Signatur_Typ>Punktobjekt</Signatur_Typ>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt>
+
+<!-- 5: Objekt_Nr ausserhalb des Wertebereichs 1 .. 89999 -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt TID="KGS_NR90005">
+<Punktkoordinate><COORD><C1>2683400.000</C1><C2>1247400.000</C2></COORD></Punktkoordinate>
+<KGS_Kategorie>B</KGS_Kategorie>
+<Objekt_Nr>99999</Objekt_Nr>
+<Beschreibung>Objektnummer ausserhalb des Wertebereichs</Beschreibung>
+<Gemeinde>Wetzikon</Gemeinde>
+<Kanton>ZH</Kanton>
+<Objektart><KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef><Reference REF="1001"></Reference></KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef></Objektart>
+<Signatur_Typ>Punktobjekt</Signatur_Typ>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt>
+
+<!-- 6: Punktkoordinate fehlt — Pflichtgeometrie -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt TID="KGS_NR90006">
+<KGS_Kategorie>B</KGS_Kategorie>
+<Objekt_Nr>80006</Objekt_Nr>
+<Beschreibung>Objekt ohne Geometrie</Beschreibung>
+<Gemeinde>Bülach</Gemeinde>
+<Kanton>ZH</Kanton>
+<Objektart><KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef><Reference REF="1001"></Reference></KGS_PBC_V2_2.KGS_Codelisten.Objektarten_CatRef></Objektart>
+<Signatur_Typ>Punktobjekt</Signatur_Typ>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Objekt>
+
+<!-- 7: verletzt MANDATORY CONSTRAINT DEFINED (Fotograf) OR DEFINED (Copyright) -->
+<KGS_PBC_V2_2.KGS_Inventar.KGS_Image TID="IMG90001">
+<Bild_Nr>1</Bild_Nr>
+<Bild_URL>https://example.org/bild1.jpg</Bild_URL>
+<R5_KGSobj REF="KGS_NR90001"></R5_KGSobj>
+</KGS_PBC_V2_2.KGS_Inventar.KGS_Image>
+
+</KGS_PBC_V2_2.KGS_Inventar>
+</DATASECTION>
+</TRANSFER>

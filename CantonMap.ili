@@ -1,0 +1,31 @@
+INTERLIS 2.4;
+
+/* Target model for Exercise O.4 ("Semantic mismatch: aligning two land-cover
+   vocabularies"). The canton's vocabulary B, as defined on the exercise sheet:
+     sealed_surface   all artificially sealed ground: buildings, roads, squares, parking lots
+     forest           contiguous tree-covered area of at least 500 m2 and 20 m width
+     open_vegetation  unsealed area with grass or shrub vegetation, incl. agricultural land and parks
+     water_body       standing or flowing surface water including its reed belt
+     orchard          extensively used meadow with scattered fruit trees
+   Compared to Ilitown.LandCover (vocabulary A), only the classification differs:
+   the geometry is taken over as it is, and AREA is relaxed to SURFACE. */
+
+MODEL CantonMap (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED INTERLIS;
+
+  DOMAIN
+    CantonCoord = COORD 2560100.00 .. 2560130.00 [m],
+                        1275500.00 .. 1275550.00 [m],
+                        ROTATION 2 -> 1;
+
+  TOPIC Landcover =
+
+    CLASS LandCoverArea =
+      Geometry: MANDATORY SURFACE WITH (STRAIGHTS, ARCS)
+        VERTEX CantonCoord WITHOUT OVERLAPS > 0.10;
+      Category: MANDATORY (sealed_surface, forest, open_vegetation, water_body, orchard);
+    END LandCoverArea;
+
+  END Landcover;
+
+END CantonMap.

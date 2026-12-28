@@ -1,0 +1,51 @@
+INTERLIS 2.3;
+
+!! Mapping rules of the "Full MDDTWR" example: Farm_Shops_ZH -> Farm_Shop_Guide.
+!! - the 3D point becomes a 2D position (the target column has no height);
+!! - the address is composed from street + number, postcode and town;
+!! - the postcode text becomes a number;
+!! - the German codes become English enumeration values (two value maps).
+
+MAPPING MODEL FarmShopsToGuide (en) AT "http://www.gis.ethz.ch" VERSION "2026-11-20" =
+  IMPORTS UNQUALIFIED UMLT;
+  IMPORTS Farm_Shops_ZH, Farm_Shop_Guide;
+
+  TOPIC FarmShopsToGuide =
+
+    ACTIVITY Guide_TrafoActivity =
+
+      TRANSFORMATION Guide_Trafo =
+        IN s: Farm_Shops_ZH.Shops.FarmShop;
+        OUT shop: Farm_Shop_Guide.Guide.FarmShop;
+
+        MAP ownershipMap =
+          "Privat" -> "private";
+          "Stadt" -> "city";
+        END ownershipMap;
+
+        MAP salesMap =
+          "JA" -> "yes";
+          "NEIN" -> "no";
+        END salesMap;
+
+        TRAFO_ACTION shopTrafo =
+          IN s;
+          OUT shop;
+          MAPPING
+            shop->Position := s->geom;
+            shop->Name := s->name;
+            shop->FullAddress := String.concat(s->address, ", ", s->postcode, " ", s->town);
+            shop->PostalCode := Integer.parseString(s->postcode);
+            shop->Ownership := ValueMapper.map(s->ownership, ownershipMap);
+            shop->DirectSales := ValueMapper.map(s->direct_sales, salesMap);
+            shop->Website := s->website;
+            shop->SourceId := s->poi_id;
+        END shopTrafo;
+
+      END Guide_Trafo;
+
+    END Guide_TrafoActivity;
+
+  END FarmShopsToGuide;
+
+END FarmShopsToGuide.

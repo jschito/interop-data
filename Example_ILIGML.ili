@@ -1,0 +1,45 @@
+INTERLIS 2.4;
+
+/* Model of Exercise C.1 ("Link between ILI and ITF").
+   It is the example model "Beispiel" of the ILIGML
+   specification - C. Eisenhut, "INTERLIS 2 - GML 3.2
+   Mapping" (iligml-20100716.pdf, www.interlis.ch) -
+   reworked with English names. The original model is
+   ILIGML_example_INTERLIS_2.ili (Exercise C.5).
+   There are no data for it on purpose: C.1 asks how
+   its objects would be written in an INTERLIS 1
+   transfer file (ITF). */
+
+MODEL Example_ILIGML (en)
+  AT "http://www.gis.ethz.ch" VERSION "2026-11-21" =
+
+  DOMAIN
+    ExampleCoord = COORD 2480000.00 .. 2850000.00 [INTERLIS.m],
+                         1060000.00 .. 1320000.00 [INTERLIS.m],
+                         ROTATION 2 -> 1;
+
+  TOPIC LandUseExample =
+
+    CLASS LandUseAreas =
+      Type: MANDATORY (building, paved, pasture, water,
+                       wood, no_vegetation);
+      Shape: MANDATORY AREA WITH (STRAIGHTS, ARCS)
+             VERTEX ExampleCoord WITHOUT OVERLAPS > 0.10;
+    END LandUseAreas;
+
+    CLASS Building =
+      InsuranceNo: MANDATORY TEXT*6;
+    UNIQUE
+      InsuranceNo;   !! assumed to be unique
+    END Building;
+
+    ASSOCIATION BuildingLandUseArea =
+      AreaRole -<#> {1} LandUseAreas;
+      BuildingRole -- {0..1} Building;
+    MANDATORY CONSTRAINT
+      AreaRole -> Type == #building;
+    END BuildingLandUseArea;
+
+  END LandUseExample;
+
+END Example_ILIGML.

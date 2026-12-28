@@ -1,0 +1,40 @@
+INTERLIS 2.3;
+
+MODEL Target_Model
+  AT "mailto:jschito@ethz.ch"
+  VERSION "2025-11-25" =
+
+    UNIT
+      Grads = 200.0 / PI [INTERLIS.rad];
+      SquareMeters [m2] = (INTERLIS.m * INTERLIS.m);
+
+    DOMAIN
+      LCoord = COORD 2623000.00 .. 2626000.00, 1254000.00 .. 1257000.00,
+        ROTATION 2 -> 1;
+      TypoOri = 0.0 .. 400.0 [Grads];
+      Status = (
+        valid,
+        projected);    
+
+    TOPIC UrbanPlanning =
+
+      CLASS ConstructionZone =
+        Type : MANDATORY (
+          Core_Zone_K1,
+          Core_Zone_K2,
+          Living_Zone_W1,
+          Living_Zone_WG2,
+          Public_Places,
+          Sport_Leisure);
+        Area : MANDATORY 1 .. 999999999 [m2];
+        Geometry : MANDATORY AREA WITH (STRAIGHTS, ARCS) VERTEX LCoord
+          WITHOUT OVERLAPS > 0.05;
+        GenMunicipality : MANDATORY INTERLIS.XMLDate;
+        GenCanton : MANDATORY INTERLIS.XMLDate;
+      END ConstructionZone;
+
+    END UrbanPlanning;
+
+  END Target_Model.
+
+
