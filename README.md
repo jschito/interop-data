@@ -34,7 +34,7 @@ Where these notes say `shared_data/`, they mean this repository; paths beginning
 Some exercises work with the inventories of cultural property (KGS) and of heritage sites
 (ISOS). **They are not in this repository**: they belong to two federal offices, are updated
 regularly and can be downloaded from the federal geodata service without a login. The
-platform does that for you (page *Courses* → *Federal data*). Without the platform:
+platform does that for you (page *Federal data*). Without the platform:
 
 | | Download | Unpack into | Rename to |
 | --- | --- | --- | --- |
