@@ -29,6 +29,18 @@ java -jar ilivalidator.jar --modeldir ".;http://models.interlis.ch/" exercise_da
 Where these notes say `shared_data/`, they mean this repository; paths beginning with
 `backend/`, `docs/` or `scripts/` are in interop-platform.
 
+## Coordinates: LV95, and LV03 on purpose
+
+The Swiss data is in the current reference frame **LV95** (EPSG:2056), with these
+exceptions. They are in the old frame **LV03** (EPSG:21781) **on purpose**; please do not
+convert them:
+
+| Files | Why LV03 |
+| --- | --- |
+| `Beispiel_GINA_Model.ili`, `exercise_data/zplA.xtf` | Source of Exercise F.3. The conversion to LV95 is part of the task |
+| `Simplified_GINA_Model.ili`, `exercise_data/F4_Simplified_GINA_Model_input.xtf`, `mddtwr/zones_lv03.gpkg` | Source of Exercise F.4 and of its transfer chain. The solutions shift the coordinates by 2 000 000 / 1 000 000 m; data already in LV95 would be shifted twice |
+| `exercise_data/ILIGML_example.gml` | Only labelled as LV03: small sample coordinates, as published with the specification |
+
 ## The two federal inventories
 
 Some exercises work with the inventories of cultural property (KGS) and of heritage sites
